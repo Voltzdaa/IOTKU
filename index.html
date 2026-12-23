@@ -1,9 +1,213 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FotoKu — Booking Fotografer Cepat &amp; Terpercaya</title>
+  <meta name="description" content="Pesan fotografer profesional di dekatmu dengan cepat, lengkap dengan rating, ulasan pelanggan, paket transparan, dan pelacakan pesanan seperti aplikasi on-demand." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
 <body>
+  <!-- TOP NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <button class="brand" id="brandHomeBtn" type="button" aria-label="Kembali ke Beranda">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
+          </svg>
+        </span>
+        <span class="brand-text">Foto<strong>Ku</strong></span>
+      </button>
 
-<h1>My First Heading</h1>
-<p>My first paragraph.</p>
+      <div class="location-pill" title="Pilih area lokasi">
+        <svg class="icon-sm loc-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+        </svg>
+        <select id="locationSelect" aria-label="Pilih lokasi">
+          <option value="Semua Kota">Semua Kota</option>
+          <option value="Jakarta Selatan">Jakarta Selatan</option>
+          <option value="Bandung">Bandung</option>
+          <option value="Yogyakarta">Yogyakarta</option>
+          <option value="Surabaya">Surabaya</option>
+          <option value="Bali">Bali</option>
+        </select>
+      </div>
 
+      <div class="search-wrap">
+        <svg class="icon-sm search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Cari fotografer, gaya foto, atau kota..." autocomplete="off" />
+      </div>
+
+      <nav class="nav-tabs" aria-label="Navigasi utama">
+        <button class="nav-tab active" data-view="home" type="button">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+          <span>Beranda</span>
+        </button>
+        <button class="nav-tab" data-view="orders" type="button">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          <span>Pesanan</span>
+          <span class="nav-badge hidden" id="ordersBadge">0</span>
+        </button>
+        <button class="nav-tab" data-view="favorites" type="button">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span>Favorit</span>
+          <span class="nav-badge nav-badge-muted hidden" id="favBadge">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- ==================== VIEW: HOME ==================== -->
+    <section id="view-home" class="view active">
+      <!-- Hero Banner -->
+      <div class="hero-banner">
+        <div class="hero-content">
+          <span class="hero-pill">⚡ Tersedia Booking Instan</span>
+          <h1>Momen Terbaikmu, Dijepret Fotografer Terdekat</h1>
+          <p>Pilih fotografer terverifikasi dengan rating asli dari pelanggan, harga transparan, dan lacak progres pesanan langsung dari sini.</p>
+          <div class="hero-actions">
+            <button class="btn btn-white" id="heroExploreBtn" type="button">Jelajahi Fotografer</button>
+            <button class="promo-chip" id="copyPromoBtn" type="button" title="Klik untuk salin kode promo">
+              🎟️ Kode: <strong>FOTOBARU</strong> (-20%)
+            </button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <span class="stat-value">4.9 ★</span>
+            <span class="stat-label">Rating rata-rata</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">~15 mnt</span>
+            <span class="stat-label">Respon cepat</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">100%</span>
+            <span class="stat-label">Garansi revisi</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Icons (Gojek style quick grid) -->
+      <section class="section-block">
+        <div class="section-head">
+          <h2>Kategori Layanan</h2>
+        </div>
+        <div class="category-row" id="categoryRow" role="tablist" aria-label="Kategori fotografer"></div>
+      </section>
+
+      <!-- Filter & Sort Toolbar -->
+      <section class="toolbar" id="catalogAnchor">
+        <div class="filter-chips">
+          <button class="chip active" data-filter="all" type="button">Semua</button>
+          <button class="chip" data-filter="available" type="button"><span class="dot-online"></span> Tersedia Sekarang</button>
+          <button class="chip" data-filter="top-rated" type="button">★ Rating 4.8+</button>
+        </div>
+        <div class="sort-wrap">
+          <label for="sortSelect">Urutkan:</label>
+          <select id="sortSelect">
+            <option value="recommended">Rekomendasi</option>
+            <option value="rating">Rating Tertinggi</option>
+            <option value="distance">Terdekat</option>
+            <option value="price-asc">Harga Terendah</option>
+            <option value="price-desc">Harga Tertinggi</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Photographer Grid -->
+      <div class="result-meta" id="resultMeta"></div>
+      <div class="photographer-grid" id="photographerGrid"></div>
+    </section>
+
+    <!-- ==================== VIEW: ORDERS ==================== -->
+    <section id="view-orders" class="view">
+      <div class="section-head page-head">
+        <div>
+          <h2>Pesanan Saya</h2>
+          <p class="subtitle">Pantau status pemotretan secara langsung dan beri rating setelah sesi selesai.</p>
+        </div>
+      </div>
+      <div class="orders-tabs">
+        <button class="chip active" data-order-filter="active" type="button">Berlangsung</button>
+        <button class="chip" data-order-filter="completed" type="button">Selesai</button>
+        <button class="chip" data-order-filter="all" type="button">Semua Pesanan</button>
+      </div>
+      <div id="ordersList" class="orders-list"></div>
+    </section>
+
+    <!-- ==================== VIEW: FAVORITES ==================== -->
+    <section id="view-favorites" class="view">
+      <div class="section-head page-head">
+        <div>
+          <h2>Fotografer Favorit</h2>
+          <p class="subtitle">Daftar fotografer yang kamu simpan untuk booking cepat nanti.</p>
+        </div>
+      </div>
+      <div class="photographer-grid" id="favoritesGrid"></div>
+    </section>
+  </main>
+
+  <!-- MOBILE BOTTOM NAV (Gojek style) -->
+  <nav class="bottom-nav" aria-label="Navigasi mobile">
+    <button class="bottom-nav-btn active" data-view="home" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+      <span>Beranda</span>
+    </button>
+    <button class="bottom-nav-btn" data-view="orders" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+      <span>Pesanan</span>
+      <span class="nav-badge hidden" id="ordersBadgeMobile">0</span>
+    </button>
+    <button class="bottom-nav-btn" data-view="favorites" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span>Favorit</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODAL: PHOTOGRAPHER DETAIL ==================== -->
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal modal-lg">
+      <button class="modal-close" data-close="detailModal" type="button" aria-label="Tutup">✕</button>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: BOOKING CHECKOUT ==================== -->
+  <div class="modal-backdrop hidden" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+    <div class="modal modal-md">
+      <button class="modal-close" data-close="bookingModal" type="button" aria-label="Tutup">✕</button>
+      <div id="bookingModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: RATING & REVIEW (GOJEK STYLE) ==================== -->
+  <div class="modal-backdrop hidden" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
+    <div class="modal modal-sm">
+      <button class="modal-close" data-close="reviewModal" type="button" aria-label="Tutup">✕</button>
+      <div id="reviewModalBody"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>FotoKu</strong> — Platform booking fotografer dengan rating &amp; review transparan.</span>
+      <span class="footer-note">Data pesanan &amp; ulasan tersimpan otomatis di browser kamu.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
